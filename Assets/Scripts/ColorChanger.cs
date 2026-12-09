@@ -7,9 +7,18 @@ public class ColorChanger : MonoBehaviour
 
     private void Start()
     {
-        float duration = 3f;
+        float duration = 2f;
+        float _delay = 1f;
+        
+        int repeats = -1;
+
+        Color defaultColor = _renderer.material.color;
         Color color = Color.black;
 
-        _renderer.material.DOColor(color, duration);
+        Sequence sequence = DOTween.Sequence();
+
+        sequence.Append(_renderer.material.DOColor(color, duration).SetDelay(_delay));
+        sequence.Append(_renderer.material.DOColor(defaultColor, duration).SetDelay(_delay));
+        sequence.SetLoops(repeats);
     }
 }

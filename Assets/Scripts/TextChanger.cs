@@ -8,10 +8,25 @@ public class TextChanger : MonoBehaviour
 
     private void Start()
     {
+        string defaultText = "Очень важный текст";
+        string changeText = "Ой, потерялся";
+        string appendText = ". Может найдется??";
+        string hackText = "Видимо нет ((";
+
+        float duration = 1f;
+        float delay = 1f;
+        
+        int repeats = -1;
+
+        _text.DOText(defaultText, 0);
+
         Sequence sequence = DOTween.Sequence();
 
-        sequence.Append(_text.DOText("Ой, потерялся", 3f).SetDelay(2f));
-        sequence.Append(_text.DOText(". Может найдется??", 3f).SetRelative().SetDelay(2f));
-        sequence.Append(_text.DOText("Видимо нет ((", 3f, true, ScrambleMode.All).SetDelay(2f));
+        sequence.Append(_text.DOText(changeText, duration).SetDelay(delay));
+        sequence.Append(_text.DOText(appendText, duration).SetRelative().SetDelay(delay));
+        sequence.Append(_text.DOText(hackText, duration, true, ScrambleMode.All).SetDelay(delay));
+        sequence.Append(_text.DOText(defaultText, duration).SetDelay(delay));
+        
+        sequence.SetLoops(repeats);
     }
 }
